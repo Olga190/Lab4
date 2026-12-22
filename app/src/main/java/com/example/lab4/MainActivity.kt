@@ -28,6 +28,16 @@ class MainActivity : AppCompatActivity() {
         }
     }
     private fun calculateSeries(eps: Double): String {
-        return "—"
+        var sum = 0.0
+        var n = 1L
+
+        while (true) {
+            val nD = n.toDouble()
+            val term = 1.0 / (nD * nD)
+            if (kotlin.math.abs(term) < eps) break
+            sum += term
+            n++
+        }
+        return "Сумма S = $sum"
     }
 }
