@@ -12,4 +12,12 @@
         android:text="Сумма ряда 1 + 1/4 + 1/9 + 1/16 + 1/25…"
         android:textSize="16sp"
         android:layout_marginBottom="16dp"/>
+
+    <EditText
+        android:id="@+id/etEpsilon"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="Точность ε, например 1e-6"
+        android:inputType="numberDecimal|numberSigned"
+        android:text="0.000001"/>
 </LinearLayout>
