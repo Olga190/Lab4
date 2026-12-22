@@ -4,6 +4,7 @@ import android.os.Bundle
 import android.widget.Button
 import android.widget.EditText
 import android.widget.TextView
+import kotlin.math.abs
 import androidx.appcompat.app.AppCompatActivity
 
 class MainActivity : AppCompatActivity() {
@@ -30,14 +31,26 @@ class MainActivity : AppCompatActivity() {
     private fun calculateSeries(eps: Double): String {
         var sum = 0.0
         var n = 1L
+        var added = 0
+        var iterations = 0
+        var lastAdded = 0.0
 
         while (true) {
+            iterations++
             val nD = n.toDouble()
             val term = 1.0 / (nD * nD)
-            if (kotlin.math.abs(term) < eps) break
+            if (abs(term) < eps) break
             sum += term
+            lastAdded = term
+            added++
             n++
         }
-        return "Сумма S = $sum"
+        return buildString {
+            appendLine("Точность ε = $eps")
+            appendLine()
+            appendLine("Сумма S = $sum")
+            appendLine("Последнее слагаемое = $lastAdded")
+            appendLine("Количество повторений цикла = $iterations")
+        }
     }
 }
