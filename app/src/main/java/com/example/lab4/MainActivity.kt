@@ -49,7 +49,7 @@ class MainActivity : AppCompatActivity() {
             appendLine("Точность ε = $eps")
             appendLine()
             appendLine("Сумма S = $sum")
-            appendLine("Последнее слагаемое = $lastAdded")
+            appendLine("Последнее учтённое слагаемое = $lastAdded")
             appendLine("Количество повторений цикла = $iterations")
         }
     }
